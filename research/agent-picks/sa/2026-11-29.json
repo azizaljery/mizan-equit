@@ -1,0 +1,2080 @@
+{
+ "schema": "mizan-agent-picks-run/1",
+ "market": "sa",
+ "runDate": "2026-11-29",
+ "marketLocalDate": "2026-11-29",
+ "sessionToday": true,
+ "startedAt": "2026-11-29T16:20:06.461Z",
+ "finishedAt": "2026-11-29T16:23:21.594Z",
+ "gitSha": "62ddc876e7ea8529539d19c7c8c3c55a9c8d7e36",
+ "workflowSha": "65350905a13c4a539abe6f4c642fdba43fcd2e6d",
+ "trigger": "schedule",
+ "ciRun": "46283391798/1",
+ "site": "https://mizan-aziz.aljeryabod.workers.dev",
+ "status": "written",
+ "governance": "سجل وصفي استكشافي (EXPLORATORY). ليس سجل DIR-0002 ولا اختباره الرسمي، ولا يثبت دقة أي نموذج؛ لا يُتخذ قرار قبل n_eff ≥ 60 (AMEND-1).",
+ "selection": {
+  "version": "agent-picks-mom126_5-rank-v1",
+  "feature": "mom126_5 = close[t-5]/close[t-131] - 1 (t = last daily bar from Yahoo chart range=1y, exchange-local dates; identity validated)",
+  "rule": "top 20 by mom126_5 (desc; ties by symbol)",
+  "requestedCount": 20,
+  "universeSize": 40,
+  "rankedCount": 40,
+  "coverage": 1,
+  "coverageOk": true,
+  "excluded": []
+ },
+ "modelVersions": [
+  "mizan-scenarios-7-shock-warning-2-a3434e85"
+ ],
+ "counts": {
+  "selected": 20,
+  "ok": 20,
+  "failed": 0,
+  "failures": []
+ },
+ "universeRanking": [
+  {
+   "symbol": "4005.SR",
+   "mom126_5": 0.16956075807346171,
+   "rank": 1,
+   "percentile": 100,
+   "top20": true,
+   "lastBarDate": "2026-11-29",
+   "excludedReason": null
+  },
+  {
+   "symbol": "4190.SR",
+   "mom126_5": 0.08737237915949181,
+   "rank": 2,
+   "percentile": 97.43589743589743,
+   "top20": true,
+   "lastBarDate": "2026-11-29",
+   "excludedReason": null
+  },
+  {
+   "symbol": "4300.SR",
+   "mom126_5": 0.07798157461905242,
+   "rank": 3,
+   "percentile": 94.87179487179488,
+   "top20": true,
+   "lastBarDate": "2026-11-29",
+   "excludedReason": null
+  },
+  {
+   "symbol": "4061.SR",
+   "mom126_5": 0.07065753647476858,
+   "rank": 4,
+   "percentile": 92.3076923076923,
+   "top20": true,
+   "lastBarDate": "2026-11-29",
+   "excludedReason": null
+  },
+  {
+   "symbol": "1030.SR",
+   "mom126_5": 0.03611540264580815,
+   "rank": 5,
+   "percentile": 89.74358974358974,
+   "top20": true,
+   "lastBarDate": "2026-11-29",
+   "excludedReason": null
+  },
+  {
+   "symbol": "4030.SR",
+   "mom126_5": 0.03152889372300738,
+   "rank": 6,
+   "percentile": 87.17948717948718,
+   "top20": true,
+   "lastBarDate": "2026-11-29",
+   "excludedReason": null
+  },
+  {
+   "symbol": "4263.SR",
+   "mom126_5": 0.01586336912957864,
+   "rank": 7,
+   "percentile": 84.61538461538461,
+   "top20": true,
+   "lastBarDate": "2026-11-29",
+   "excludedReason": null
+  },
+  {
+   "symbol": "1010.SR",
+   "mom126_5": -0.014807558786771868,
+   "rank": 8,
+   "percentile": 82.05128205128206,
+   "top20": true,
+   "lastBarDate": "2026-11-29",
+   "excludedReason": null
+  },
+  {
+   "symbol": "2280.SR",
+   "mom126_5": -0.016658981961301556,
+   "rank": 9,
+   "percentile": 79.48717948717949,
+   "top20": false,
+   "lastBarDate": "2026-11-29",
+   "excludedReason": null
+  },
+  {
+   "symbol": "1050.SR",
+   "mom126_5": -0.020408143405366563,
+   "rank": 10,
+   "percentile": 76.92307692307692,
+   "top20": false,
+   "lastBarDate": "2026-11-29",
+   "excludedReason": null
+  },
+  {
+   "symbol": "1180.SR",
+   "mom126_5": -0.042165512990424925,
+   "rank": 11,
+   "percentile": 74.35897435897436,
+   "top20": false,
+   "lastBarDate": "2026-11-29",
+   "excludedReason": null
+  },
+  {
+   "symbol": "4013.SR",
+   "mom126_5": -0.05385325521550954,
+   "rank": 12,
+   "percentile": 71.7948717948718,
+   "top20": false,
+   "lastBarDate": "2026-11-29",
+   "excludedReason": null
+  },
+  {
+   "symbol": "1020.SR",
+   "mom126_5": -0.06012380901386627,
+   "rank": 13,
+   "percentile": 69.23076923076923,
+   "top20": false,
+   "lastBarDate": "2026-11-29",
+   "excludedReason": null
+  },
+  {
+   "symbol": "4200.SR",
+   "mom126_5": -0.06024096543752877,
+   "rank": 14,
+   "percentile": 66.66666666666667,
+   "top20": false,
+   "lastBarDate": "2026-11-29",
+   "excludedReason": null
+  },
+  {
+   "symbol": "2222.SR",
+   "mom126_5": -0.06080110555278595,
+   "rank": 15,
+   "percentile": 64.1025641025641,
+   "top20": false,
+   "lastBarDate": "2026-11-29",
+   "excludedReason": null
+  },
+  {
+   "symbol": "7010.SR",
+   "mom126_5": -0.06318686165172549,
+   "rank": 16,
+   "percentile": 61.53846153846154,
+   "top20": false,
+   "lastBarDate": "2026-11-29",
+   "excludedReason": null
+  },
+  {
+   "symbol": "1060.SR",
+   "mom126_5": -0.07446193408252155,
+   "rank": 17,
+   "percentile": 58.97435897435897,
+   "top20": false,
+   "lastBarDate": "2026-11-29",
+   "excludedReason": null
+  },
+  {
+   "symbol": "7020.SR",
+   "mom126_5": -0.08597990378571607,
+   "rank": 18,
+   "percentile": 56.41025641025641,
+   "top20": false,
+   "lastBarDate": "2026-11-29",
+   "excludedReason": null
+  },
+  {
+   "symbol": "1120.SR",
+   "mom126_5": -0.08669660567218673,
+   "rank": 19,
+   "percentile": 53.84615384615385,
+   "top20": false,
+   "lastBarDate": "2026-11-29",
+   "excludedReason": null
+  },
+  {
+   "symbol": "1150.SR",
+   "mom126_5": -0.10071939252195006,
+   "rank": 20,
+   "percentile": 51.282051282051285,
+   "top20": false,
+   "lastBarDate": "2026-11-29",
+   "excludedReason": null
+  },
+  {
+   "symbol": "5110.SR",
+   "mom126_5": -0.10160428080206563,
+   "rank": 21,
+   "percentile": 48.717948717948715,
+   "top20": false,
+   "lastBarDate": "2026-11-29",
+   "excludedReason": null
+  },
+  {
+   "symbol": "2290.SR",
+   "mom126_5": -0.11026834637986549,
+   "rank": 22,
+   "percentile": 46.15384615384615,
+   "top20": false,
+   "lastBarDate": "2026-11-29",
+   "excludedReason": null
+  },
+  {
+   "symbol": "1211.SR",
+   "mom126_5": -0.11147539732886147,
+   "rank": 23,
+   "percentile": 43.58974358974359,
+   "top20": false,
+   "lastBarDate": "2026-11-29",
+   "excludedReason": null
+  },
+  {
+   "symbol": "2082.SR",
+   "mom126_5": -0.12244896069805633,
+   "rank": 24,
+   "percentile": 41.02564102564103,
+   "top20": false,
+   "lastBarDate": "2026-11-29",
+   "excludedReason": null
+  },
+  {
+   "symbol": "4002.SR",
+   "mom126_5": -0.1294299126099312,
+   "rank": 25,
+   "percentile": 38.46153846153846,
+   "top20": false,
+   "lastBarDate": "2026-11-29",
+   "excludedReason": null
+  },
+  {
+   "symbol": "2380.SR",
+   "mom126_5": -0.13976501040312994,
+   "rank": 26,
+   "percentile": 35.8974358974359,
+   "top20": false,
+   "lastBarDate": "2026-11-29",
+   "excludedReason": null
+  },
+  {
+   "symbol": "2050.SR",
+   "mom126_5": -0.14878763185984223,
+   "rank": 27,
+   "percentile": 33.333333333333336,
+   "top20": false,
+   "lastBarDate": "2026-11-29",
+   "excludedReason": null
+  },
+  {
+   "symbol": "2350.SR",
+   "mom126_5": -0.16385139434593565,
+   "rank": 28,
+   "percentile": 30.76923076923077,
+   "top20": false,
+   "lastBarDate": "2026-11-29",
+   "excludedReason": null
+  },
+  {
+   "symbol": "1140.SR",
+   "mom126_5": -0.16762530394940278,
+   "rank": 29,
+   "percentile": 28.205128205128204,
+   "top20": false,
+   "lastBarDate": "2026-11-29",
+   "excludedReason": null
+  },
+  {
+   "symbol": "4260.SR",
+   "mom126_5": -0.18523004448093905,
+   "rank": 30,
+   "percentile": 25.641025641025642,
+   "top20": false,
+   "lastBarDate": "2026-11-29",
+   "excludedReason": null
+  },
+  {
+   "symbol": "2010.SR",
+   "mom126_5": -0.19114141524486883,
+   "rank": 31,
+   "percentile": 23.076923076923077,
+   "top20": false,
+   "lastBarDate": "2026-11-29",
+   "excludedReason": null
+  },
+  {
+   "symbol": "4003.SR",
+   "mom126_5": -0.19800748345713604,
+   "rank": 32,
+   "percentile": 20.512820512820515,
+   "top20": false,
+   "lastBarDate": "2026-11-29",
+   "excludedReason": null
+  },
+  {
+   "symbol": "1304.SR",
+   "mom126_5": -0.20052084523356573,
+   "rank": 33,
+   "percentile": 17.94871794871795,
+   "top20": false,
+   "lastBarDate": "2026-11-29",
+   "excludedReason": null
+  },
+  {
+   "symbol": "2310.SR",
+   "mom126_5": -0.20175437467535173,
+   "rank": 34,
+   "percentile": 15.384615384615385,
+   "top20": false,
+   "lastBarDate": "2026-11-29",
+   "excludedReason": null
+  },
+  {
+   "symbol": "2020.SR",
+   "mom126_5": -0.20285715375627789,
+   "rank": 35,
+   "percentile": 12.820512820512821,
+   "top20": false,
+   "lastBarDate": "2026-11-29",
+   "excludedReason": null
+  },
+  {
+   "symbol": "3030.SR",
+   "mom126_5": -0.24812969256490813,
+   "rank": 36,
+   "percentile": 10.256410256410257,
+   "top20": false,
+   "lastBarDate": "2026-11-29",
+   "excludedReason": null
+  },
+  {
+   "symbol": "2060.SR",
+   "mom126_5": -0.2990936732882843,
+   "rank": 37,
+   "percentile": 7.6923076923076925,
+   "top20": false,
+   "lastBarDate": "2026-11-29",
+   "excludedReason": null
+  },
+  {
+   "symbol": "6010.SR",
+   "mom126_5": -0.30355025305099603,
+   "rank": 38,
+   "percentile": 5.128205128205129,
+   "top20": false,
+   "lastBarDate": "2026-11-29",
+   "excludedReason": null
+  },
+  {
+   "symbol": "1303.SR",
+   "mom126_5": -0.31344219517615723,
+   "rank": 39,
+   "percentile": 2.5641025641025643,
+   "top20": false,
+   "lastBarDate": "2026-11-29",
+   "excludedReason": null
+  },
+  {
+   "symbol": "4001.SR",
+   "mom126_5": -0.3716216248870331,
+   "rank": 40,
+   "percentile": 0,
+   "top20": false,
+   "lastBarDate": "2026-11-29",
+   "excludedReason": null
+  }
+ ],
+ "picks": [
+  {
+   "symbol": "4005.SR",
+   "momentum": {
+    "mom126_5": 0.16956075807346171,
+    "rank": 1,
+    "percentile": 100,
+    "top20": true,
+    "lastBarDate": "2026-11-29"
+   },
+   "analyze": {
+    "ok": true,
+    "http": 200,
+    "attempts": 1,
+    "ms": 8261,
+    "modelVersion": "mizan-scenarios-7-shock-warning-2-a3434e85",
+    "recorded": true,
+    "snapshotId": "e18127a5-7de1-4e66-9a00-706176fb88ba",
+    "price": 110.5,
+    "priceTime": "2026-11-29",
+    "currency": "SAR"
+   },
+   "forecasts": {
+    "1": {
+     "sessions": 1,
+     "period": "يومي",
+     "direction": "محايد",
+     "available": true,
+     "price": 110.5,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 110.46481339706403,
+     "expectedChangePct": -0.03184307958005931,
+     "neutralThresholdPct": 0.1,
+     "range": [
+      107.0255360655223,
+      114.01461228260213
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-11-30T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    },
+    "5": {
+     "sessions": 5,
+     "period": "أسبوع",
+     "direction": "محايد",
+     "available": true,
+     "price": 110.5,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 110.49166458180085,
+     "expectedChangePct": -0.007543364886110769,
+     "neutralThresholdPct": 0.25,
+     "range": [
+      102.83171184219498,
+      118.7222085808719
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-12-06T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    },
+    "21": {
+     "sessions": 21,
+     "period": "شهر",
+     "direction": "محايد",
+     "available": true,
+     "price": 110.5,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 110.5168852316346,
+     "expectedChangePct": 0.015280752610500737,
+     "neutralThresholdPct": 0.5,
+     "range": [
+      95.1588108679536,
+      128.30606600455496
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-12-28T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    }
+   }
+  },
+  {
+   "symbol": "4190.SR",
+   "momentum": {
+    "mom126_5": 0.08737237915949181,
+    "rank": 2,
+    "percentile": 97.43589743589743,
+    "top20": true,
+    "lastBarDate": "2026-11-29"
+   },
+   "analyze": {
+    "ok": true,
+    "http": 200,
+    "attempts": 1,
+    "ms": 6108,
+    "modelVersion": "mizan-scenarios-7-shock-warning-2-a3434e85",
+    "recorded": true,
+    "snapshotId": "f3625d7e-b001-4e88-a96b-742a33be662d",
+    "price": 15.59000015258789,
+    "priceTime": "2026-11-29",
+    "currency": "SAR"
+   },
+   "forecasts": {
+    "1": {
+     "sessions": 1,
+     "period": "يومي",
+     "direction": "محايد",
+     "available": true,
+     "price": 15.59000015258789,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 15.585731243132685,
+     "expectedChangePct": -0.027382356724976336,
+     "neutralThresholdPct": 0.1,
+     "range": [
+      15.074549401663148,
+      16.11424739212184
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-11-30T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    },
+    "5": {
+     "sessions": 5,
+     "period": "أسبوع",
+     "direction": "محايد",
+     "available": true,
+     "price": 15.59000015258789,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 15.590787348700715,
+     "expectedChangePct": 0.005049365651826792,
+     "neutralThresholdPct": 0.25,
+     "range": [
+      14.457656219874481,
+      16.81272859554248
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-12-06T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    },
+    "21": {
+     "sessions": 21,
+     "period": "شهر",
+     "direction": "محايد",
+     "available": true,
+     "price": 15.59000015258789,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 15.59921767917037,
+     "expectedChangePct": 0.05912460867390345,
+     "neutralThresholdPct": 0.5,
+     "range": [
+      13.360179802244,
+      18.213496809471856
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-12-28T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    }
+   }
+  },
+  {
+   "symbol": "4300.SR",
+   "momentum": {
+    "mom126_5": 0.07798157461905242,
+    "rank": 3,
+    "percentile": 94.87179487179488,
+    "top20": true,
+    "lastBarDate": "2026-11-29"
+   },
+   "analyze": {
+    "ok": true,
+    "http": 200,
+    "attempts": 1,
+    "ms": 6663,
+    "modelVersion": "mizan-scenarios-7-shock-warning-2-a3434e85",
+    "recorded": true,
+    "snapshotId": "164f0419-b18b-48c6-8c3f-e02944f3fc63",
+    "price": 18.969999313354492,
+    "priceTime": "2026-11-29",
+    "currency": "SAR"
+   },
+   "forecasts": {
+    "1": {
+     "sessions": 1,
+     "period": "يومي",
+     "direction": "محايد",
+     "available": true,
+     "price": 18.969999313354492,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 18.976688120196158,
+     "expectedChangePct": 0.035259921369407574,
+     "neutralThresholdPct": 0.1,
+     "range": [
+      18.501327998019026,
+      19.464261811354962
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-11-30T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    },
+    "5": {
+     "sessions": 5,
+     "period": "أسبوع",
+     "direction": "محايد",
+     "available": true,
+     "price": 18.969999313354492,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 18.97334065060761,
+     "expectedChangePct": 0.01761379743839183,
+     "neutralThresholdPct": 0.25,
+     "range": [
+      17.910908451324605,
+      20.098793783817047
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-12-06T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    },
+    "21": {
+     "sessions": 21,
+     "period": "شهر",
+     "direction": "محايد",
+     "available": true,
+     "price": 18.969999313354492,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 18.98655333781699,
+     "expectedChangePct": 0.08726423332468652,
+     "neutralThresholdPct": 0.5,
+     "range": [
+      16.631449090331103,
+      21.638975266873103
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-12-28T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    }
+   }
+  },
+  {
+   "symbol": "4061.SR",
+   "momentum": {
+    "mom126_5": 0.07065753647476858,
+    "rank": 4,
+    "percentile": 92.3076923076923,
+    "top20": true,
+    "lastBarDate": "2026-11-29"
+   },
+   "analyze": {
+    "ok": true,
+    "http": 200,
+    "attempts": 1,
+    "ms": 3730,
+    "modelVersion": "mizan-scenarios-7-shock-warning-2-a3434e85",
+    "recorded": true,
+    "snapshotId": "3322a707-436e-4f68-8ab8-adea15e6fb30",
+    "price": 10.550000190734863,
+    "priceTime": "2026-11-29",
+    "currency": "SAR"
+   },
+   "forecasts": {
+    "1": {
+     "sessions": 1,
+     "period": "يومي",
+     "direction": "محايد",
+     "available": true,
+     "price": 10.550000190734863,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 10.547646647991126,
+     "expectedChangePct": -0.022308461622628645,
+     "neutralThresholdPct": 0.1,
+     "range": [
+      10.178366108240915,
+      10.930325027393401
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-11-30T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    },
+    "5": {
+     "sessions": 5,
+     "period": "أسبوع",
+     "direction": "محايد",
+     "available": true,
+     "price": 10.550000190734863,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 10.546347946004882,
+     "expectedChangePct": -0.03461843283366365,
+     "neutralThresholdPct": 0.25,
+     "range": [
+      9.726242346186831,
+      11.435603909438598
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-12-06T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    },
+    "21": {
+     "sessions": 21,
+     "period": "شهر",
+     "direction": "محايد",
+     "available": true,
+     "price": 10.550000190734863,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 10.53130921665249,
+     "expectedChangePct": -0.17716562790954202,
+     "neutralThresholdPct": 0.5,
+     "range": [
+      8.901204777826443,
+      12.459939590765384
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-12-28T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    }
+   }
+  },
+  {
+   "symbol": "1030.SR",
+   "momentum": {
+    "mom126_5": 0.03611540264580815,
+    "rank": 5,
+    "percentile": 89.74358974358974,
+    "top20": true,
+    "lastBarDate": "2026-11-29"
+   },
+   "analyze": {
+    "ok": true,
+    "http": 200,
+    "attempts": 1,
+    "ms": 10877,
+    "modelVersion": "mizan-scenarios-7-shock-warning-2-a3434e85",
+    "recorded": true,
+    "snapshotId": "7f1409de-1051-4019-91b7-a21b666ace1b",
+    "price": 11.5,
+    "priceTime": "2026-11-29",
+    "currency": "SAR"
+   },
+   "forecasts": {
+    "1": {
+     "sessions": 1,
+     "period": "يومي",
+     "direction": "محايد",
+     "available": true,
+     "price": 11.5,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 11.50187674590582,
+     "expectedChangePct": 0.01631952961582598,
+     "neutralThresholdPct": 0.1,
+     "range": [
+      11.318545980986904,
+      11.679886370473259
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-11-30T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    },
+    "5": {
+     "sessions": 5,
+     "period": "أسبوع",
+     "direction": "محايد",
+     "available": true,
+     "price": 11.5,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 11.501530278997038,
+     "expectedChangePct": 0.013306773887284575,
+     "neutralThresholdPct": 0.25,
+     "range": [
+      11.120293649976238,
+      11.895836829719725
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-12-06T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    },
+    "21": {
+     "sessions": 21,
+     "period": "شهر",
+     "direction": "محايد",
+     "available": true,
+     "price": 11.5,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 11.505987691165506,
+     "expectedChangePct": 0.0520668797000552,
+     "neutralThresholdPct": 0.5,
+     "range": [
+      10.620255673469124,
+      12.35175861233273
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-12-28T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    }
+   }
+  },
+  {
+   "symbol": "4030.SR",
+   "momentum": {
+    "mom126_5": 0.03152889372300738,
+    "rank": 6,
+    "percentile": 87.17948717948718,
+    "top20": true,
+    "lastBarDate": "2026-11-29"
+   },
+   "analyze": {
+    "ok": true,
+    "http": 200,
+    "attempts": 1,
+    "ms": 3789,
+    "modelVersion": "mizan-scenarios-7-shock-warning-2-a3434e85",
+    "recorded": true,
+    "snapshotId": "c82bca5e-eb1b-468e-8e08-9db92f75c693",
+    "price": 34.7599983215332,
+    "priceTime": "2026-11-29",
+    "currency": "SAR"
+   },
+   "forecasts": {
+    "1": {
+     "sessions": 1,
+     "period": "يومي",
+     "direction": "محايد",
+     "available": true,
+     "price": 34.7599983215332,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 34.76959776461251,
+     "expectedChangePct": 0.027616350813697066,
+     "neutralThresholdPct": 0.1,
+     "range": [
+      34.182147182298586,
+      35.39722240511885
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-11-30T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    },
+    "5": {
+     "sessions": 5,
+     "period": "أسبوع",
+     "direction": "محايد",
+     "available": true,
+     "price": 34.7599983215332,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 34.76965488921678,
+     "expectedChangePct": 0.027780690879941613,
+     "neutralThresholdPct": 0.25,
+     "range": [
+      33.37408234332241,
+      36.53350147337063
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-12-06T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    },
+    "21": {
+     "sessions": 21,
+     "period": "شهر",
+     "direction": "محايد",
+     "available": true,
+     "price": 34.7599983215332,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 34.80557756942944,
+     "expectedChangePct": 0.13112557565343608,
+     "neutralThresholdPct": 0.5,
+     "range": [
+      32.11655719720723,
+      39.266178748269425
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-12-28T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    }
+   }
+  },
+  {
+   "symbol": "4263.SR",
+   "momentum": {
+    "mom126_5": 0.01586336912957864,
+    "rank": 7,
+    "percentile": 84.61538461538461,
+    "top20": true,
+    "lastBarDate": "2026-11-29"
+   },
+   "analyze": {
+    "ok": true,
+    "http": 200,
+    "attempts": 1,
+    "ms": 3380,
+    "modelVersion": "mizan-scenarios-7-shock-warning-2-a3434e85",
+    "recorded": true,
+    "snapshotId": "ebd3a6b0-5299-4556-a979-b097decc39f5",
+    "price": 165.89999389648438,
+    "priceTime": "2026-11-29",
+    "currency": "SAR"
+   },
+   "forecasts": {
+    "1": {
+     "sessions": 1,
+     "period": "يومي",
+     "direction": "محايد",
+     "available": true,
+     "price": 165.89999389648438,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 165.95026064994462,
+     "expectedChangePct": 0.030299430566353182,
+     "neutralThresholdPct": 0.1,
+     "range": [
+      161.780599503725,
+      170.22738878619663
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-11-30T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    },
+    "5": {
+     "sessions": 5,
+     "period": "أسبوع",
+     "direction": "محايد",
+     "available": true,
+     "price": 165.89999389648438,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 165.9444146270131,
+     "expectedChangePct": 0.026775607090396027,
+     "neutralThresholdPct": 0.25,
+     "range": [
+      156.62434292073465,
+      175.81908554175638
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-12-06T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    },
+    "21": {
+     "sessions": 21,
+     "period": "شهر",
+     "direction": "محايد",
+     "available": true,
+     "price": 165.89999389648438,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 166.1311006310857,
+     "expectedChangePct": 0.1393048481638452,
+     "neutralThresholdPct": 0.5,
+     "range": [
+      147.33377861905188,
+      188.95087743606518
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-12-28T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    }
+   }
+  },
+  {
+   "symbol": "1010.SR",
+   "momentum": {
+    "mom126_5": -0.014807558786771868,
+    "rank": 8,
+    "percentile": 82.05128205128206,
+    "top20": true,
+    "lastBarDate": "2026-11-29"
+   },
+   "analyze": {
+    "ok": true,
+    "http": 200,
+    "attempts": 1,
+    "ms": 10402,
+    "modelVersion": "mizan-scenarios-7-shock-warning-2-a3434e85",
+    "recorded": true,
+    "snapshotId": "8cd000e9-c321-4c72-9c5f-b0d109a1f8f5",
+    "price": 20.200000762939453,
+    "priceTime": "2026-11-29",
+    "currency": "SAR"
+   },
+   "forecasts": {
+    "1": {
+     "sessions": 1,
+     "period": "يومي",
+     "direction": "محايد",
+     "available": true,
+     "price": 20.200000762939453,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 20.20299694927613,
+     "expectedChangePct": 0.01483260506689803,
+     "neutralThresholdPct": 0.1,
+     "range": [
+      19.804324035806204,
+      20.590570182246335
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-11-30T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    },
+    "5": {
+     "sessions": 5,
+     "period": "أسبوع",
+     "direction": "محايد",
+     "available": true,
+     "price": 20.200000762939453,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 20.201860918968702,
+     "expectedChangePct": 0.009208692866297408,
+     "neutralThresholdPct": 0.25,
+     "range": [
+      19.41102975847411,
+      21.15700299517143
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-12-06T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    },
+    "21": {
+     "sessions": 21,
+     "period": "شهر",
+     "direction": "محايد",
+     "available": true,
+     "price": 20.200000762939453,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 20.208386365853187,
+     "expectedChangePct": 0.04151288414364119,
+     "neutralThresholdPct": 0.5,
+     "range": [
+      18.32476104168844,
+      21.921476724652653
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-12-28T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    }
+   }
+  },
+  {
+   "symbol": "2280.SR",
+   "momentum": {
+    "mom126_5": -0.016658981961301556,
+    "rank": 9,
+    "percentile": 79.48717948717949,
+    "top20": false,
+    "lastBarDate": "2026-11-29"
+   },
+   "analyze": {
+    "ok": true,
+    "http": 200,
+    "attempts": 1,
+    "ms": 12118,
+    "modelVersion": "mizan-scenarios-7-shock-warning-2-a3434e85",
+    "recorded": true,
+    "snapshotId": "f0820fce-f468-4dc6-94f7-198bc56ba4dd",
+    "price": 41.099998474121094,
+    "priceTime": "2026-11-29",
+    "currency": "SAR"
+   },
+   "forecasts": {
+    "1": {
+     "sessions": 1,
+     "period": "يومي",
+     "direction": "محايد",
+     "available": true,
+     "price": 41.099998474121094,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 41.10407847134816,
+     "expectedChangePct": 0.009927000921022418,
+     "neutralThresholdPct": 0.1,
+     "range": [
+      40.303922974219056,
+      41.92011948959627
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-11-30T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    },
+    "5": {
+     "sessions": 5,
+     "period": "أسبوع",
+     "direction": "محايد",
+     "available": true,
+     "price": 41.099998474121094,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 41.1137279520256,
+     "expectedChangePct": 0.03340505696891893,
+     "neutralThresholdPct": 0.25,
+     "range": [
+      39.31821444900236,
+      42.99123573644531
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-12-06T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    },
+    "21": {
+     "sessions": 21,
+     "period": "شهر",
+     "direction": "محايد",
+     "available": true,
+     "price": 41.099998474121094,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 41.1743923973381,
+     "expectedChangePct": 0.18100711917021572,
+     "neutralThresholdPct": 0.5,
+     "range": [
+      37.5267466671355,
+      45.17659375931674
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-12-28T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    }
+   }
+  },
+  {
+   "symbol": "1050.SR",
+   "momentum": {
+    "mom126_5": -0.020408143405366563,
+    "rank": 10,
+    "percentile": 76.92307692307692,
+    "top20": false,
+    "lastBarDate": "2026-11-29"
+   },
+   "analyze": {
+    "ok": true,
+    "http": 200,
+    "attempts": 1,
+    "ms": 6119,
+    "modelVersion": "mizan-scenarios-7-shock-warning-2-a3434e85",
+    "recorded": true,
+    "snapshotId": "80e74c24-f5e0-46c0-ba8f-433491af9a81",
+    "price": 19.799999237060547,
+    "priceTime": "2026-11-29",
+    "currency": "SAR"
+   },
+   "forecasts": {
+    "1": {
+     "sessions": 1,
+     "period": "يومي",
+     "direction": "محايد",
+     "available": true,
+     "price": 19.799999237060547,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 19.805144945983532,
+     "expectedChangePct": 0.025988429905358195,
+     "neutralThresholdPct": 0.1,
+     "range": [
+      19.41393697047501,
+      20.206048898310037
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-11-30T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    },
+    "5": {
+     "sessions": 5,
+     "period": "أسبوع",
+     "direction": "محايد",
+     "available": true,
+     "price": 19.799999237060547,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 19.80343341882199,
+     "expectedChangePct": 0.017344352998832052,
+     "neutralThresholdPct": 0.25,
+     "range": [
+      18.96659428357176,
+      20.77902176371322
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-12-06T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    },
+    "21": {
+     "sessions": 21,
+     "period": "شهر",
+     "direction": "محايد",
+     "available": true,
+     "price": 19.799999237060547,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 19.812823082667805,
+     "expectedChangePct": 0.06476689950197097,
+     "neutralThresholdPct": 0.5,
+     "range": [
+      17.88922833018664,
+      21.69718718860004
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-12-28T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    }
+   }
+  },
+  {
+   "symbol": "1180.SR",
+   "momentum": {
+    "mom126_5": -0.042165512990424925,
+    "rank": 11,
+    "percentile": 74.35897435897436,
+    "top20": false,
+    "lastBarDate": "2026-11-29"
+   },
+   "analyze": {
+    "ok": true,
+    "http": 200,
+    "attempts": 1,
+    "ms": 10375,
+    "modelVersion": "mizan-scenarios-7-shock-warning-2-a3434e85",
+    "recorded": true,
+    "snapshotId": "fbea325b-d290-42bb-b333-2c2c3823a2a6",
+    "price": 36.97999954223633,
+    "priceTime": "2026-11-29",
+    "currency": "SAR"
+   },
+   "forecasts": {
+    "1": {
+     "sessions": 1,
+     "period": "يومي",
+     "direction": "محايد",
+     "available": true,
+     "price": 36.97999954223633,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 36.980052446300036,
+     "expectedChangePct": 0.00014306128816251386,
+     "neutralThresholdPct": 0.1,
+     "range": [
+      36.24677756906532,
+      37.728161526232064
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-11-30T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    },
+    "5": {
+     "sessions": 5,
+     "period": "أسبوع",
+     "direction": "محايد",
+     "available": true,
+     "price": 36.97999954223633,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 36.97937473855493,
+     "expectedChangePct": -0.0016895719013829487,
+     "neutralThresholdPct": 0.25,
+     "range": [
+      35.306651546499005,
+      38.77980170176348
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-12-06T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    },
+    "21": {
+     "sessions": 21,
+     "period": "شهر",
+     "direction": "محايد",
+     "available": true,
+     "price": 36.97999954223633,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 36.98164429750722,
+     "expectedChangePct": 0.004447688727028834,
+     "neutralThresholdPct": 0.5,
+     "range": [
+      33.54937396117914,
+      41.15569018917215
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-12-28T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    }
+   }
+  },
+  {
+   "symbol": "4013.SR",
+   "momentum": {
+    "mom126_5": -0.05385325521550954,
+    "rank": 12,
+    "percentile": 71.7948717948718,
+    "top20": false,
+    "lastBarDate": "2026-11-29"
+   },
+   "analyze": {
+    "ok": true,
+    "http": 200,
+    "attempts": 1,
+    "ms": 5287,
+    "modelVersion": "mizan-scenarios-7-shock-warning-2-a3434e85",
+    "recorded": true,
+    "snapshotId": "541efdce-022c-4c88-8488-131c37821a9e",
+    "price": 205.39999389648438,
+    "priceTime": "2026-11-29",
+    "currency": "SAR"
+   },
+   "forecasts": {
+    "1": {
+     "sessions": 1,
+     "period": "يومي",
+     "direction": "محايد",
+     "available": true,
+     "price": 205.39999389648438,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 205.46179278301477,
+     "expectedChangePct": 0.03008709268099684,
+     "neutralThresholdPct": 0.1,
+     "range": [
+      201.801827187911,
+      209.41676251764713
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-11-30T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    },
+    "5": {
+     "sessions": 5,
+     "period": "أسبوع",
+     "direction": "محايد",
+     "available": true,
+     "price": 205.39999389648438,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 205.47172070434377,
+     "expectedChangePct": 0.034920550141564276,
+     "neutralThresholdPct": 0.25,
+     "range": [
+      197.58324439248491,
+      216.03125742081644
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-12-06T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    },
+    "21": {
+     "sessions": 21,
+     "period": "شهر",
+     "direction": "محايد",
+     "available": true,
+     "price": 205.39999389648438,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 205.73447102938067,
+     "expectedChangePct": 0.16284184169200272,
+     "neutralThresholdPct": 0.5,
+     "range": [
+      188.10933619900766,
+      227.4591198846925
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-12-28T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    }
+   }
+  },
+  {
+   "symbol": "1020.SR",
+   "momentum": {
+    "mom126_5": -0.06012380901386627,
+    "rank": 13,
+    "percentile": 69.23076923076923,
+    "top20": false,
+    "lastBarDate": "2026-11-29"
+   },
+   "analyze": {
+    "ok": true,
+    "http": 200,
+    "attempts": 1,
+    "ms": 3052,
+    "modelVersion": "mizan-scenarios-7-shock-warning-2-a3434e85",
+    "recorded": true,
+    "snapshotId": "3d0e6c48-af13-4a91-b83a-a470599b61f4",
+    "price": 10.75,
+    "priceTime": "2026-11-29",
+    "currency": "SAR"
+   },
+   "forecasts": {
+    "1": {
+     "sessions": 1,
+     "period": "يومي",
+     "direction": "محايد",
+     "available": true,
+     "price": 10.75,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 10.750864896145988,
+     "expectedChangePct": 0.008045545544070835,
+     "neutralThresholdPct": 0.1,
+     "range": [
+      10.564163170038562,
+      10.940866224310902
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-11-30T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    },
+    "5": {
+     "sessions": 5,
+     "period": "أسبوع",
+     "direction": "محايد",
+     "available": true,
+     "price": 10.75,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 10.75025227861725,
+     "expectedChangePct": 0.0023467778348823906,
+     "neutralThresholdPct": 0.25,
+     "range": [
+      10.323676792646529,
+      11.279134726035487
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-12-06T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    },
+    "21": {
+     "sessions": 21,
+     "period": "شهر",
+     "direction": "محايد",
+     "available": true,
+     "price": 10.75,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 10.75205240815286,
+     "expectedChangePct": 0.019092168863812996,
+     "neutralThresholdPct": 0.5,
+     "range": [
+      9.862691744579928,
+      11.924925167965323
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-12-28T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    }
+   }
+  },
+  {
+   "symbol": "4200.SR",
+   "momentum": {
+    "mom126_5": -0.06024096543752877,
+    "rank": 14,
+    "percentile": 66.66666666666667,
+    "top20": false,
+    "lastBarDate": "2026-11-29"
+   },
+   "analyze": {
+    "ok": true,
+    "http": 200,
+    "attempts": 1,
+    "ms": 3895,
+    "modelVersion": "mizan-scenarios-7-shock-warning-2-a3434e85",
+    "recorded": true,
+    "snapshotId": "ea3a9f21-786a-4e1b-94ae-3439e5508aa4",
+    "price": 108.9000015258789,
+    "priceTime": "2026-11-29",
+    "currency": "SAR"
+   },
+   "forecasts": {
+    "1": {
+     "sessions": 1,
+     "period": "يومي",
+     "direction": "محايد",
+     "available": true,
+     "price": 108.9000015258789,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 108.89784159015241,
+     "expectedChangePct": -0.001983412025924354,
+     "neutralThresholdPct": 0.1,
+     "range": [
+      106.70770114181036,
+      111.40768003967966
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-11-30T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    },
+    "5": {
+     "sessions": 5,
+     "period": "أسبوع",
+     "direction": "محايد",
+     "available": true,
+     "price": 108.9000015258789,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 108.90609562056925,
+     "expectedChangePct": 0.005596046469192989,
+     "neutralThresholdPct": 0.25,
+     "range": [
+      103.79269470989485,
+      115.55999634771945
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-12-06T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    },
+    "21": {
+     "sessions": 21,
+     "period": "شهر",
+     "direction": "محايد",
+     "available": true,
+     "price": 108.9000015258789,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 108.97088358828401,
+     "expectedChangePct": 0.06508912893656843,
+     "neutralThresholdPct": 0.5,
+     "range": [
+      98.84071147975982,
+      123.9873664067159
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-12-28T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    }
+   }
+  },
+  {
+   "symbol": "2222.SR",
+   "momentum": {
+    "mom126_5": -0.06080110555278595,
+    "rank": 15,
+    "percentile": 64.1025641025641,
+    "top20": false,
+    "lastBarDate": "2026-11-29"
+   },
+   "analyze": {
+    "ok": true,
+    "http": 200,
+    "attempts": 1,
+    "ms": 5392,
+    "modelVersion": "mizan-scenarios-7-shock-warning-2-a3434e85",
+    "recorded": true,
+    "snapshotId": "46198fd3-3fa5-4ea4-bc06-d9e19668ad22",
+    "price": 26.479999542236328,
+    "priceTime": "2026-11-29",
+    "currency": "SAR"
+   },
+   "forecasts": {
+    "1": {
+     "sessions": 1,
+     "period": "يومي",
+     "direction": "محايد",
+     "available": true,
+     "price": 26.479999542236328,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 26.485679868703507,
+     "expectedChangePct": 0.021451384310329214,
+     "neutralThresholdPct": 0.1,
+     "range": [
+      26.192862686093967,
+      26.772288268509467
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-11-30T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    },
+    "5": {
+     "sessions": 5,
+     "period": "أسبوع",
+     "direction": "محايد",
+     "available": true,
+     "price": 26.479999542236328,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 26.48830267862304,
+     "expectedChangePct": 0.031356255778885865,
+     "neutralThresholdPct": 0.25,
+     "range": [
+      25.850379479911982,
+      27.261285245402618
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-12-06T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    },
+    "21": {
+     "sessions": 21,
+     "period": "شهر",
+     "direction": "محايد",
+     "available": true,
+     "price": 26.479999542236328,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 26.521636626467252,
+     "expectedChangePct": 0.15723974679271374,
+     "neutralThresholdPct": 0.5,
+     "range": [
+      25.2085226697615,
+      28.122188727010506
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-12-28T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    }
+   }
+  },
+  {
+   "symbol": "7010.SR",
+   "momentum": {
+    "mom126_5": -0.06318686165172549,
+    "rank": 16,
+    "percentile": 61.53846153846154,
+    "top20": false,
+    "lastBarDate": "2026-11-29"
+   },
+   "analyze": {
+    "ok": true,
+    "http": 200,
+    "attempts": 1,
+    "ms": 5280,
+    "modelVersion": "mizan-scenarios-7-shock-warning-2-a3434e85",
+    "recorded": true,
+    "snapshotId": "b5d37db0-4252-4fc3-8ba2-3572c1bf940c",
+    "price": 40.79999923706055,
+    "priceTime": "2026-11-29",
+    "currency": "SAR"
+   },
+   "forecasts": {
+    "1": {
+     "sessions": 1,
+     "period": "يومي",
+     "direction": "محايد",
+     "available": true,
+     "price": 40.79999923706055,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 40.80955995525342,
+     "expectedChangePct": 0.023433133263856275,
+     "neutralThresholdPct": 0.1,
+     "range": [
+      40.31058273072058,
+      41.318004381382195
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-11-30T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    },
+    "5": {
+     "sessions": 5,
+     "period": "أسبوع",
+     "direction": "محايد",
+     "available": true,
+     "price": 40.79999923706055,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 40.81792942387088,
+     "expectedChangePct": 0.04394653712161222,
+     "neutralThresholdPct": 0.25,
+     "range": [
+      39.6539240857679,
+      41.99423189797574
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-12-06T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    },
+    "21": {
+     "sessions": 21,
+     "period": "شهر",
+     "direction": "محايد",
+     "available": true,
+     "price": 40.79999923706055,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 40.870866699546745,
+     "expectedChangePct": 0.1736947642435891,
+     "neutralThresholdPct": 0.5,
+     "range": [
+      38.29368909555656,
+      43.41670317179865
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-12-28T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    }
+   }
+  },
+  {
+   "symbol": "1060.SR",
+   "momentum": {
+    "mom126_5": -0.07446193408252155,
+    "rank": 17,
+    "percentile": 58.97435897435897,
+    "top20": false,
+    "lastBarDate": "2026-11-29"
+   },
+   "analyze": {
+    "ok": true,
+    "http": 200,
+    "attempts": 1,
+    "ms": 8278,
+    "modelVersion": "mizan-scenarios-7-shock-warning-2-a3434e85",
+    "recorded": true,
+    "snapshotId": "721689ad-2cdc-4dfd-88f4-c3a23462fe00",
+    "price": 31.799999237060547,
+    "priceTime": "2026-11-29",
+    "currency": "SAR"
+   },
+   "forecasts": {
+    "1": {
+     "sessions": 1,
+     "period": "يومي",
+     "direction": "محايد",
+     "available": true,
+     "price": 31.799999237060547,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 31.801107806175747,
+     "expectedChangePct": 0.003486066483636223,
+     "neutralThresholdPct": 0.1,
+     "range": [
+      31.223781022462802,
+      32.3828751760606
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-11-30T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    },
+    "5": {
+     "sessions": 5,
+     "period": "أسبوع",
+     "direction": "محايد",
+     "available": true,
+     "price": 31.799999237060547,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 31.80129843607244,
+     "expectedChangePct": 0.004085531581958536,
+     "neutralThresholdPct": 0.25,
+     "range": [
+      30.45973938791126,
+      33.236070705408494
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-12-06T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    },
+    "21": {
+     "sessions": 21,
+     "period": "شهر",
+     "direction": "محايد",
+     "available": true,
+     "price": 31.799999237060547,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 31.80689374211015,
+     "expectedChangePct": 0.021680834009485523,
+     "neutralThresholdPct": 0.5,
+     "range": [
+      29.442081080145222,
+      34.95684902966209
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-12-28T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    }
+   }
+  },
+  {
+   "symbol": "7020.SR",
+   "momentum": {
+    "mom126_5": -0.08597990378571607,
+    "rank": 18,
+    "percentile": 56.41025641025641,
+    "top20": false,
+    "lastBarDate": "2026-11-29"
+   },
+   "analyze": {
+    "ok": true,
+    "http": 200,
+    "attempts": 1,
+    "ms": 3004,
+    "modelVersion": "mizan-scenarios-7-shock-warning-2-a3434e85",
+    "recorded": true,
+    "snapshotId": "ac6cef48-2c65-4329-9aa3-1db9bb6c0fa5",
+    "price": 58.25,
+    "priceTime": "2026-11-29",
+    "currency": "SAR"
+   },
+   "forecasts": {
+    "1": {
+     "sessions": 1,
+     "period": "يومي",
+     "direction": "محايد",
+     "available": true,
+     "price": 58.25,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 58.251147727837804,
+     "expectedChangePct": 0.0019703482194056887,
+     "neutralThresholdPct": 0.1,
+     "range": [
+      57.219941547815914,
+      59.40087962488497
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-11-30T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    },
+    "5": {
+     "sessions": 5,
+     "period": "أسبوع",
+     "direction": "محايد",
+     "available": true,
+     "price": 58.25,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 58.25442022595573,
+     "expectedChangePct": 0.007588370739444917,
+     "neutralThresholdPct": 0.25,
+     "range": [
+      56.04434593080374,
+      60.73507288049894
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-12-06T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    },
+    "21": {
+     "sessions": 21,
+     "period": "شهر",
+     "direction": "محايد",
+     "available": true,
+     "price": 58.25,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 58.296327049971985,
+     "expectedChangePct": 0.07953141626091922,
+     "neutralThresholdPct": 0.5,
+     "range": [
+      53.79571747694776,
+      63.173462626901205
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-12-28T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    }
+   }
+  },
+  {
+   "symbol": "1120.SR",
+   "momentum": {
+    "mom126_5": -0.08669660567218673,
+    "rank": 19,
+    "percentile": 53.84615384615385,
+    "top20": false,
+    "lastBarDate": "2026-11-29"
+   },
+   "analyze": {
+    "ok": true,
+    "http": 200,
+    "attempts": 1,
+    "ms": 3111,
+    "modelVersion": "mizan-scenarios-7-shock-warning-2-a3434e85",
+    "recorded": true,
+    "snapshotId": "ddc8201b-94d3-4413-9342-144fa6d24227",
+    "price": 61.150001525878906,
+    "priceTime": "2026-11-29",
+    "currency": "SAR"
+   },
+   "forecasts": {
+    "1": {
+     "sessions": 1,
+     "period": "يومي",
+     "direction": "محايد",
+     "available": true,
+     "price": 61.150001525878906,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 61.14990756963464,
+     "expectedChangePct": -0.00015364880117644871,
+     "neutralThresholdPct": 0.1,
+     "range": [
+      60.18168907176446,
+      62.18140750405067
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-11-30T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    },
+    "5": {
+     "sessions": 5,
+     "period": "أسبوع",
+     "direction": "محايد",
+     "available": true,
+     "price": 61.150001525878906,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 61.147611583932694,
+     "expectedChangePct": -0.0039083268791107505,
+     "neutralThresholdPct": 0.25,
+     "range": [
+      58.92321472155011,
+      63.61633245253506
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-12-06T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    },
+    "21": {
+     "sessions": 21,
+     "period": "شهر",
+     "direction": "محايد",
+     "available": true,
+     "price": 61.150001525878906,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 61.15206011505989,
+     "expectedChangePct": 0.003366458102395637,
+     "neutralThresholdPct": 0.5,
+     "range": [
+      56.0419315858555,
+      66.20843404217575
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-12-28T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    }
+   }
+  },
+  {
+   "symbol": "1150.SR",
+   "momentum": {
+    "mom126_5": -0.10071939252195006,
+    "rank": 20,
+    "percentile": 51.282051282051285,
+    "top20": false,
+    "lastBarDate": "2026-11-29"
+   },
+   "analyze": {
+    "ok": true,
+    "http": 200,
+    "attempts": 1,
+    "ms": 4124,
+    "modelVersion": "mizan-scenarios-7-shock-warning-2-a3434e85",
+    "recorded": true,
+    "snapshotId": "edbf996d-8803-4acd-8bde-6cc131a509b0",
+    "price": 21.450000762939453,
+    "priceTime": "2026-11-29",
+    "currency": "SAR"
+   },
+   "forecasts": {
+    "1": {
+     "sessions": 1,
+     "period": "يومي",
+     "direction": "محايد",
+     "available": true,
+     "price": 21.450000762939453,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 21.452619028313784,
+     "expectedChangePct": 0.012206364947334944,
+     "neutralThresholdPct": 0.1,
+     "range": [
+      21.056999318162532,
+      21.85567165674059
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-11-30T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    },
+    "5": {
+     "sessions": 5,
+     "period": "أسبوع",
+     "direction": "محايد",
+     "available": true,
+     "price": 21.450000762939453,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 21.45181868225639,
+     "expectedChangePct": 0.00847514802926732,
+     "neutralThresholdPct": 0.25,
+     "range": [
+      20.54853247891112,
+      22.4089339134481
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-12-06T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    },
+    "21": {
+     "sessions": 21,
+     "period": "شهر",
+     "direction": "محايد",
+     "available": true,
+     "price": 21.450000762939453,
+     "priceTime": "2026-11-29",
+     "predictedPrice": 21.457238779071957,
+     "expectedChangePct": 0.03374366375319616,
+     "neutralThresholdPct": 0.5,
+     "range": [
+      19.502456074907364,
+      23.89509208575168
+     ],
+     "confidence": "منخفض",
+     "estimatedEndAt": "2026-12-28T12:00:00.000Z",
+     "anchorDate": "2026-11-29",
+     "reasons": [],
+     "refDate": "2026-11-29"
+    }
+   }
+  }
+ ]
+}
