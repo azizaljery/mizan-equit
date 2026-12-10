@@ -136,6 +136,21 @@ test('APPLE in Saudi market offers US identity instead of misleading source erro
  const {searchRouteGET,testRuntime}=await import(process.env.MIZAN_TEST_MODULE);testRuntime.DB=(await databaseFixture()).db;const original=globalThis.fetch;globalThis.fetch=async()=>new Response('Forbidden',{status:403});
  try{const response=await searchRouteGET(new Request('https://example.test/api/company/search?q=APPLE&market=sa'));const body=await response.json();assert.equal(response.status,200);assert.equal(body.suggestedMarket,'us');assert.ok(body.companies.some(c=>c.symbol==='AAPL'));assert.ok(body.notice)}finally{globalThis.fetch=original}
 });
+test('A Saudi code or Arabic name typed in the US market offers the Saudi listing; a US ticker stays in the US market',async()=>{
+ const {searchRouteGET,testRuntime}=await import(process.env.MIZAN_TEST_MODULE);testRuntime.DB=(await databaseFixture()).db;const original=globalThis.fetch;globalThis.fetch=async()=>new Response('Forbidden',{status:403});
+ try{
+  const ask=async(q,market)=>{const r=await searchRouteGET(new Request('https://example.test/api/company/search?q='+encodeURIComponent(q)+'&market='+market));assert.equal(r.status,200,q);return r.json();};
+  const code=await ask('2222','us');assert.equal(code.suggestedMarket,'sa');assert.ok(code.companies.some(c=>c.symbol==='2222.SR'));assert.ok(code.notice);
+  const arabic=await ask('أرامكو','us');assert.equal(arabic.suggestedMarket,'sa');assert.ok(arabic.companies.some(c=>c.symbol==='2222.SR'));
+  const ticker=await ask('AAPL','us');assert.equal(ticker.suggestedMarket,undefined);assert.ok(ticker.companies.some(c=>c.symbol==='AAPL'));
+  const tickerInSaudi=await ask('AAPL','sa');assert.equal(tickerInSaudi.suggestedMarket,'us');assert.ok(tickerInSaudi.companies.some(c=>c.symbol==='AAPL'));
+  const saudi=await ask('2222','sa');assert.equal(saudi.suggestedMarket,undefined);assert.ok(saudi.companies.some(c=>c.symbol==='2222.SR'));
+  // exact US tickers whose letters only appear inside Saudi English names still point to the US market
+  for(const t of ['KO','META','UBER','CIGL']){const b=await ask(t,'sa');assert.equal(b.suggestedMarket,'us',t);}
+  // a Saudi name or code that starts with the text keeps the Saudi market: no jump while typing "Ma'aden", "Alinma" or "Savola"
+  for(const t of ['Ma','Sa','Al','Alinma','Savola','SABIC']){const b=await ask(t,'sa');assert.equal(b.suggestedMarket,undefined,t);assert.ok(b.companies.length>0,t);}
+ }finally{globalThis.fetch=original}
+});
 test('Trade scenario preserves partial-source levels while requiring valid current price history',async()=>{
  const {tradeScenario}=await import(process.env.MIZAN_TEST_MODULE);const r=reportFixture();
  r.prices=r.prices.map((p,i)=>{const close=30*Math.exp(i*.001+.003*Math.sin(i));return {...p,close,open:close,high:close+.8,low:close-.8};});

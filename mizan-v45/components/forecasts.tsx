@@ -44,6 +44,8 @@ export function Forecasts({report,quote=null,data}:{report?:MarketReport|null;qu
  <div><dt>{rangeBands(row).derived?'نطاق سعر نهاية المدة (الواسع كما صدر سابقًا)':'نطاق سعر نهاية المدة'}</dt><dd dir="ltr">{row.available&&row.range?range(row.range)+' '+result.currency:'غير متاح'}</dd></div>
  {row.available&&rangeBands(row).derived&&rangeBands(row).narrow&&<div><dt>النطاق الأضيق (نصف المسافة)</dt><dd dir="ltr">{range(rangeBands(row).narrow)+' '+result.currency}</dd></div>}
  {row.available&&!rangeBands(row).derived&&rangeBands(row).wide&&<div><dt>النطاق الواسع (للمرجع)</dt><dd dir="ltr">{range(rangeBands(row).wide)+' '+result.currency}</dd></div>}
+ {/* Why a range is wide: the width follows the stock's own daily volatility (the same figure the engine used). */}
+ {row.available&&typeof row.rangeCheck?.dailyVolatility==='number'&&Number.isFinite(row.rangeCheck.dailyVolatility)&&<div><dt>تذبذب السهم اليومي المستخدم في النطاق</dt><dd dir="ltr">{fmt(row.rangeCheck.dailyVolatility,1)}%</dd></div>}
  <div><dt>{directionalEdgeProven(row.sessions)||!row.available?'السعر المتوقع عند نهاية المدة':SCENARIO_CENTER_LABEL}</dt><dd>{forecastNumber(row)!==null?fmt(forecastNumber(row))+' '+result.currency:'لم يصدر توقع'}</dd></div>
  <div><dt>نهاية تقديرية</dt><dd><bdi dir="ltr">{row.window?.estimatedEndAt||'غير متاحة'}</bdi>{row.window?.calendarVerified===false?' · تقويم غير موثق للعطلات':''}</dd></div>
  <div><dt>الحركة المتوقعة</dt><dd>{row.available&&Number.isFinite(row.expectedChangePct)?fmt(row.expectedChangePct)+'%':'غير متاحة'}</dd></div>

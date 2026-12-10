@@ -1,5 +1,5 @@
 import directory from './data/saudi-directory.json';
-import {searchSaudi,type Company} from './market-data';
+import {searchSaudi,normalizeQuery,type Company} from './market-data';
 import {listingRestriction,selectCurrentCandidates} from './listing-lifecycle';
 
 let eligible:Company[]|undefined;
@@ -38,4 +38,15 @@ export function searchSaudiPage(query:string,offset=0){
     ...(listing?{analysisAvailable:false,listingStatus:listing.status,listingEvidence:listing,analysisUnavailableReason:listing.reason}:{})};
  });
  return {companies,total:all.length,offset,nextOffset:offset+companies.length<all.length?offset+companies.length:null,directory:{count:directory.rows.length,date:directory.retrievedAt,source:directory.source,scope:'أسماء ورموز السوق الرئيسي ونمو من دليل تداول، بما فيها الرموز التاريخية. حالات الإيقاف وإلغاء الإدراج الموثقة موسومة وتُستبعد من الجمع الحالي فقط؛ غياب الوسم لا يثبت أن الإدراج نشط. توافر الأسعار والهوية يُتحقق منهما عند التحليل.'}};
+}
+
+/**
+ * True when a Saudi listing's code or name equals the text or starts with it.
+ * A text that only appears inside an English company name (for example "KO" or "META") is not a strong Saudi match.
+ */
+export function hasStrongSaudiMatch(query:string){
+ const q=normalizeQuery(query).replace(/\.sr\b/g,'').replace(/\s+/g,' ').trim();
+ if(!q)return false;
+ return directory.rows.some((r:any)=>/^\d{4,5}$/.test(String(r.symbol))&&['M','S'].includes(r.market_type)&&
+  [r.symbol,r.companyNameAR,r.companyNameEN,r.tradingNameAr,r.tradingNameEn].map(x=>normalizeQuery(String(x||''))).some(n=>!!n&&n.startsWith(q)));
 }
