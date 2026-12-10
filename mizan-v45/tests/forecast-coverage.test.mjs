@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 const m = await import(process.env.MIZAN_TEST_MODULE), C = m.forecastCoverage;
-const row = (o = {}) => ({ market: 'us', horizon: 21, n: 1030, native: 0, dates: 36, narrowCoverage: 0.531, wideCoverage: 0.789, narrowWidthPct: 17.0, wideWidthPct: 34.6, ...o });
-const sql = (o = {}) => ({ market: 'sa', horizon: 5, n: 10, native: 4, dates: 3, narrow_cov: 0.53, wide_cov: 0.86, narrow_w: 0.0585, wide_w: 0.117, ...o });
+const row = (o = {}) => ({ market: 'us', horizon: 21, n: 1030, native: 0, dates: 36, narrowCoverage: 0.531, wideCoverage: 0.789, narrowWidthPct: 17.0, wideWidthPct: 34.6, capped: 0, cappedCoverage: null, ...o });
+const sql = (o = {}) => ({ market: 'sa', horizon: 5, n: 10, native: 4, dates: 3, narrow_cov: 0.53, wide_cov: 0.86, narrow_w: 0.0585, wide_w: 0.117, capped: 2, capped_cov: 0.5, ...o });
 test('SQL rows are validated; bad or out-of-range rows are dropped', () => {
   const ok = C.toCoverageRow(sql());
   assert.equal(ok.market, 'sa'); assert.equal(ok.native, 4); assert.ok(Math.abs(ok.wideWidthPct - 11.7) < 1e-9); assert.ok(Math.abs(ok.narrowWidthPct - 5.85) < 1e-9);
@@ -13,6 +13,13 @@ test('SQL rows are validated; bad or out-of-range rows are dropped', () => {
   assert.equal(C.toCoverageRow(sql({ native: null })), null);
   assert.equal(C.toCoverageRow(sql({ native: 11 })), null);            // more native rows than rows
   assert.equal(C.toCoverageRow(sql({ narrow_w: -0.1 })), null);
+  // the capped part: a count within n, and a rate only when there is at least one capped case
+  assert.equal(ok.capped, 2); assert.equal(ok.cappedCoverage, 0.5);
+  assert.equal(C.toCoverageRow(sql({ capped: 11 })), null);
+  assert.equal(C.toCoverageRow(sql({ capped: null })), null);
+  assert.equal(C.toCoverageRow(sql({ capped_cov: null })), null);                // capped cases without a rate are rejected
+  assert.equal(C.toCoverageRow(sql({ capped: 0, capped_cov: null })).cappedCoverage, null);
+  assert.equal(C.toCoverageRow(sql({ capped_cov: 1.5 })), null);
 });
 test('the API body is accepted only in the current shape; an older cached body is ignored, not misread', () => {
   const body = { schema: C.COVERAGE_SCHEMA, rows: [sql(), sql({ market: 'xx' })] };
@@ -20,6 +27,7 @@ test('the API body is accepted only in the current shape; an older cached body i
   assert.equal(rows.length, 1); assert.equal(rows[0].market, 'sa');
   assert.equal(C.coverageRowsFrom({ rows: [sql()] }), null);                         // the first shape had no schema marker
   assert.equal(C.coverageRowsFrom({ schema: 1, rows: [sql()] }), null);
+  assert.equal(C.coverageRowsFrom({ schema: 2, rows: [sql()] }), null);                 // the half-range shape, without capped counts
   assert.equal(C.coverageRowsFrom({ schema: C.COVERAGE_SCHEMA, rows: 'x' }), null);
   assert.equal(C.coverageRowsFrom(null), null);
   // an old-shape row (fullCoverage/baseCoverage from the first version) cannot pass as a new one
@@ -49,6 +57,10 @@ test('the sentence quotes the measured rates of both bands and never promises co
   // old records have a computed narrow band: the sentence says so, once their count is below the total
   assert.match(s, /محسوب بالقاعدة نفسها/);
   assert.doesNotMatch(C.coverageSentence(C.coverageFor([row({ native: 1030 })], 'USD', 21), 'شهر'), /محسوب بالقاعدة نفسها/);
+  // capped cases are quoted on their own once there are enough of them, never below the minimum
+  const capped = C.coverageSentence(C.coverageFor([row({ capped: 195, cappedCoverage: 0.369 })], 'USD', 21), 'شهر');
+  assert.match(capped, /195 حالة/); assert.match(capped, /37%/); assert.match(capped, /±12%/);
+  assert.doesNotMatch(C.coverageSentence(C.coverageFor([row({ capped: 29, cappedCoverage: 0.2 })], 'USD', 21), 'شهر'), /حالة قُصّ/);
 });
 
 // The paper bot and VOSA were tuned on the wide band: narrowing the published range must not reach them.
