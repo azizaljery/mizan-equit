@@ -10,6 +10,7 @@ import type {LiveQuote} from './live-quote';
 import {resolveFinancialSources} from './source-resolution';
 import {forecastConditions,horizonCondition} from './forecast-conditions';
 import {calibrateForecastRange,CONFORMAL_RANGE_CALIBRATION_ENABLED,type RangeCalibration} from './conformal-calibration';
+import {halveRange,RANGE_BASIS_HALF} from './forecast-range';
 export {HORIZONS,type ForecastHorizon} from './forecast-horizons';
 import {HORIZONS,type ForecastHorizon} from './forecast-horizons';
 export type Horizon='short'|'medium'|'long';
@@ -18,7 +19,13 @@ export type Horizon='short'|'medium'|'long';
 //   shock-warning-1  shock policy: short horizons issued with warning, wider capped range.
 //   shock-warning-2  FCST-0004: VOLUME statistics only. Volume is read from confirmed sessions (lib/session-volume.ts);
 //                    weights, centre formula, range and decision gates are unchanged. Not evidence of better accuracy.
-export const MODEL_VERSION='mizan-scenarios-7-shock-warning-2';
+//   half-range-1     Owner request (2026-12-10): the PUBLISHED range is half of the previous band's log distance from the point forecast
+//                    on each side (lib/forecast-range.ts, rangeBasis 'half-log-width-v1'). The previous band is kept on the record as
+//                    wideRange; availability checks, the centre, weights and direction are unchanged, and the paper bot and VOSA keep
+//                    reading the wide band (lib/bot/data.ts). Narrower is NOT more accurate: the published range now covers the outcome
+//                    less often (measured, see /api/forecast-coverage), and no coverage is promised. The 'mizan-scenarios-7-' prefix is
+//                    kept so the shadow range streams (conformal, HAR) keep running; each starts a new history under the new model string.
+export const MODEL_VERSION='mizan-scenarios-7-half-range-1';
 export type ResearchModelOutput=ReturnType<typeof forecasts>;
 const clamp=(v:number)=>Math.max(-1,Math.min(1,v));
 const avg=(v:(number|null)[])=>{const x=v.filter(finite);return x.length?x.reduce((s,n)=>s+n,0)/x.length:null};
@@ -173,19 +180,24 @@ export function forecasts(report:MarketReport,quote:LiveQuote|null=null,now=Date
   const independent=Math.max(0,Math.floor((report.prices.length-1)/h.sessions));
   const confidence=condition.shock?'منخفض':h.sessions===1?(!quoteUsable||now-Date.parse(quote!.quoteTime)>60000||!report.context?.market?'منخفض':readiness.confidence):h.sessions>=126&&readiness.financial<3?'منخفض':readiness.confidence;
   const longJump=daily.slice(-20).some(v=>Math.abs(v)>.25&&Math.abs(v)>Math.max(.01,longSigma)*6);
-  const rangeBlocks=inspectScenarioRange({low,high,reference:price!,sigma,expectedScale,maxSigma:settings.maxSigma,longJump});
+  // Every availability check looks at the WIDE band, exactly as before. Only afterwards is the published band halved around the point forecast.
+  const halved=halveRange(predictedPrice,[low,high]);
+  const wideBlocks=inspectScenarioRange({low,high,reference:price!,sigma,expectedScale,maxSigma:settings.maxSigma,longJump});
+  const rangeBlocks=wideBlocks.length||halved?wideBlocks:[{code:'range_invalid',message:'تعذر حساب النطاق المنشور حول السعر المتوقع.'}];
   const anomalous=rangeBlocks.length>0;
   const confidenceBlocked=settings.minConfidence==='high'||settings.minConfidence==='medium'&&confidence==='منخفض';
   blockers.push(...rangeBlocks);
   if(confidenceBlocked)block('confidence_policy','الثقة المتاحة أقل من الحد الذي حددته في الإدارة.');
   const diagnostics=forecastDiagnostic({...diagnosticInput,pointAvailable:!anomalous&&!confidenceBlocked,rangeAvailable:!anomalous&&!confidenceBlocked,center:centerCalculation,neutralThresholdPct,range:{low,high,reference:price!,expectedScale,maxSigma:settings.maxSigma}});
   if(anomalous||confidenceBlocked)return {diagnostics,modelCondition,window,riskLevel:a.riskLabel,contributions,period:h.name,sessions:h.sessions,available:false,direction:'غير متاح',price,range:null,change:null,confidence,coverage,reasons:blockers.map(b=>b.message),risks,invalidation,basis,sample:history!.sample,independent,dataQuality:readiness.quality,rangeCalibration};
-  const logWidth=Math.log(high/low),q25=low*Math.exp(logWidth*.25),q75=low*Math.exp(logWidth*.75);
+  // The published band: scenarios and the expected-change span are cut from it, so everything shown, stored and scored agrees.
+  const [pubLow,pubHigh]=halved!;
+  const logWidth=Math.log(pubHigh/pubLow),q25=pubLow*Math.exp(logWidth*.25),q75=pubLow*Math.exp(logWidth*.75);
   // Experimental binary call, measured live; it does not change the statistical centre, the range or the three-way direction above.
   const call=directionCall({closes:report.prices.map(p=>p.close),bias,price:price!,horizonReturns:returns});
-  return {call,diagnostics,modelCondition,shockWarning,predictedPrice,expectedChange,expectedChangePct,neutralThresholdPct,rangeMeaning:'end_close_estimate',evaluationPolicy:EVALUATION_POLICY,window,riskLevel:a.riskLabel,rangeCheck:{dailyVolatility:daySigma*100,horizonVolatility:expectedScale*100,maxSigma:settings.maxSigma,market:report.context?.market?.symbol||null,sector:report.context?.sector?.symbol||null},contributions,scenarios:{negative:[low,q25],base:[q25,q75],positive:[q75,high]},catalysts:[h.sessions===1?'استمرار الزخم والسيولة واتجاه السوق في الجلسة التالية.':'استمرار النمو والتدفق والهوامش وفق الفرضيات المستخدمة.','تحقق اختراق يؤكده الحجم، أو إعلان جوهري جديد بعد مراجعته.'],period:h.name,sessions:h.sessions,available:true,direction,price,range:[low,high],change:[(low/price!-1)*100,(high/price!-1)*100],confidence,coverage,reasons:readiness.warnings,risks,invalidation,basis,sample:history!.sample,independent:Math.max(0,Math.floor((report.prices.length-1)/h.sessions)),dataQuality:readiness.quality,derivedRange:history!.derived,rangeCalibration};
+  return {call,diagnostics,modelCondition,shockWarning,predictedPrice,expectedChange,expectedChangePct,neutralThresholdPct,rangeMeaning:'end_close_estimate',evaluationPolicy:EVALUATION_POLICY,window,riskLevel:a.riskLabel,rangeCheck:{dailyVolatility:daySigma*100,horizonVolatility:expectedScale*100,maxSigma:settings.maxSigma,market:report.context?.market?.symbol||null,sector:report.context?.sector?.symbol||null},contributions,scenarios:{negative:[pubLow,q25],base:[q25,q75],positive:[q75,pubHigh]},catalysts:[h.sessions===1?'استمرار الزخم والسيولة واتجاه السوق في الجلسة التالية.':'استمرار النمو والتدفق والهوامش وفق الفرضيات المستخدمة.','تحقق اختراق يؤكده الحجم، أو إعلان جوهري جديد بعد مراجعته.'],period:h.name,sessions:h.sessions,available:true,direction,price,range:[pubLow,pubHigh],wideRange:[low,high] as [number,number],rangeBasis:RANGE_BASIS_HALF,change:[(pubLow/price!-1)*100,(pubHigh/price!-1)*100],confidence,coverage,reasons:readiness.warnings,risks,invalidation,basis,sample:history!.sample,independent:Math.max(0,Math.floor((report.prices.length-1)/h.sessions)),dataQuality:readiness.quality,derivedRange:history!.derived,rangeCalibration};
  });
-  return {createdAt:new Date(now).toISOString(),version:forecastModelVersion(settings),settingsUsed:{weights:settings.weights,maxSigma:settings.maxSigma,minConfidence:settings.minConfidence,periods:settings.periods},price,currency:report.currency,priceTime:quoteUsable?quote!.quoteTime:last?.date||'',retrievedAt:report.retrievedAt,rows,factors,dataQuality:readiness.quality,dataWarnings:[...readiness.warnings,...(quoteUsable&&now-Date.parse(quote!.quoteTime)>60000?['السعر المرجعي متأخر حتى 15 دقيقة؛ لا يصلح كسعر تنفيذ لحظي.']:[])],dailyScope:'اليومي: الجلسة التالية، وليس توصية تنفيذ داخل الدقيقة. السعر قد يتأخر حتى 15 دقيقة.',method:'نموذج سيناريو متعدد العوامل؛ اليومي للجلسة التالية بميل محدود بربع التذبذب اليومي مرجحًا بالفني والسيولة والسوق، وللمدد الأطول ميل سنوي محدود ±15% تُحدده الأوزان المعلنة، واتساع من المئينين 10 و90 لعوائد تاريخية مماثلة للأفق والتذبذب اليومي الحديث مضروبًا بجذر عدد جلسات المدة؛ أضيفت طبقة معايرة نطاق Conformal تجريبية لكنها معطلة حتى تثبت تغطيتها خارج العينة. السعر المركزي ناتج ميل النموذج، وليس منتصف النطاق. مقام مساهمات الأوزان 100 دائمًا؛ لا يعاد توزيع وزن العامل الناقص. المئينات وصف للماضي وليست احتمال تحقق مستقبلي. عند نقص القوائم ينخفض مستوى الثقة ولا يختفي التوقع ما دامت الأسعار صالحة. لا تثبت دقة النموذج باختبار مستقبلي؛ لذلك لا تمنح ثقة مرتفعة.'};
+  return {createdAt:new Date(now).toISOString(),version:forecastModelVersion(settings),settingsUsed:{weights:settings.weights,maxSigma:settings.maxSigma,minConfidence:settings.minConfidence,periods:settings.periods},price,currency:report.currency,priceTime:quoteUsable?quote!.quoteTime:last?.date||'',retrievedAt:report.retrievedAt,rows,factors,dataQuality:readiness.quality,dataWarnings:[...readiness.warnings,...(quoteUsable&&now-Date.parse(quote!.quoteTime)>60000?['السعر المرجعي متأخر حتى 15 دقيقة؛ لا يصلح كسعر تنفيذ لحظي.']:[])],dailyScope:'اليومي: الجلسة التالية، وليس توصية تنفيذ داخل الدقيقة. السعر قد يتأخر حتى 15 دقيقة.',method:'نموذج سيناريو متعدد العوامل؛ اليومي للجلسة التالية بميل محدود بربع التذبذب اليومي مرجحًا بالفني والسيولة والسوق، وللمدد الأطول ميل سنوي محدود ±15% تُحدده الأوزان المعلنة، واتساع من المئينين 10 و90 لعوائد تاريخية مماثلة للأفق والتذبذب اليومي الحديث مضروبًا بجذر عدد جلسات المدة، ويسمى النطاق الواسع (يُحفظ مع السجل وتُجرى عليه فحوص الامتناع)؛ والنطاق المنشور هو نصف مسافته اللوغاريتمية من السعر المركزي على كل جانب، فتقل نسبة وقوع السعر داخله عن النطاق الواسع، وتُقاس وتُعرض ولا تُضمن؛ أضيفت طبقة معايرة نطاق Conformal تجريبية لكنها معطلة حتى تثبت تغطيتها خارج العينة. السعر المركزي ناتج ميل النموذج، وليس منتصف النطاق. مقام مساهمات الأوزان 100 دائمًا؛ لا يعاد توزيع وزن العامل الناقص. المئينات وصف للماضي وليست احتمال تحقق مستقبلي. عند نقص القوائم ينخفض مستوى الثقة ولا يختفي التوقع ما دامت الأسعار صالحة. لا تثبت دقة النموذج باختبار مستقبلي؛ لذلك لا تمنح ثقة مرتفعة.'};
 }
 export function forecastModelVersion(settings:SiteSettings){const s=JSON.stringify([settings.weights,settings.maxSigma,settings.minConfidence,settings.periods]);let hash=2166136261;for(let i=0;i<s.length;i++)hash=Math.imul(hash^s.charCodeAt(i),16777619);return MODEL_VERSION+"-"+(hash>>>0).toString(16);}
 

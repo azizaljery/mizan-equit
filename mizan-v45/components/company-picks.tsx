@@ -5,6 +5,7 @@ import {EngineConfidenceBadge,UnprovenEdgeNote} from './engine-notice';
 import {Notice} from './site/notice';
 import {EmptyState,ListSkeleton} from './site/empty-state';
 import {dualFormat} from '@/lib/date-dual';
+import {RANGE_DEFINITION_NOTE} from '@/lib/forecast-range';
 
 type Pick={id:string;symbol:string;name:string;market:'sa'|'us';currency:string;price:number|null;predictedPrice:number|null;expectedChangePct:number|null;range:[number,number]|null;
  confidence:string;dataQuality:string;coverage:number;riskLevel:string;reasons:string[];risks:string[];issuedAt:string;priceTime:string};
@@ -51,7 +52,7 @@ export function CompanyPicks({compact=false}:{compact?:boolean}){
     {!compact&&p.reasons.length>0&&<details><summary>لماذا رُشّحت؟</summary><ul>{p.reasons.map(r=><li key={r}>{r}</li>)}</ul>{p.risks.length>0&&<><b>مخاطر:</b><ul>{p.risks.map(r=><li key={r}>{r}</li>)}</ul></>}</details>}
    </div></li>)}</ol>}
   {data&&<p className="muted picks-foot">
-   سجل ميزان لهذه المدة في هذا السوق: {t&&t.evaluated?<>قيس {t.evaluated} توقعًا؛ صحة الاتجاه {fmt(t.directionAccuracy,1)}% وتغطية النطاق {fmt(t.rangeCoverage,1)}%.</>:'لم يكتمل قياس توقعات كافية بعد.'} العينة: {data.considered} توقعًا منذ {when(data.since)}، اجتاز منها {data.eligible}.
+   سجل ميزان لهذه المدة في هذا السوق: {t&&t.evaluated?<>قيس {t.evaluated} توقعًا؛ صحة الاتجاه {fmt(t.directionAccuracy,1)}% وتغطية النطاق {fmt(t.rangeCoverage,1)}%. {RANGE_DEFINITION_NOTE}</>:'لم يكتمل قياس توقعات كافية بعد.'} العينة: {data.considered} توقعًا منذ {when(data.since)}، اجتاز منها {data.eligible}.
    {Object.keys(data.exclusions).length>0&&<> المستبعد: {Object.entries(data.exclusions).map(([k,n])=>`${reasonNames[k]||k} ${n}`).join('، ')}.</>}
   </p>}
   {compact&&<a className="source-link" href="/picks">كل الترشيحات وتفاصيلها</a>}

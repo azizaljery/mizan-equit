@@ -10,7 +10,8 @@ import {fmt} from '@/lib/analysis';
 import {SourceLink} from './source-link';
 import {Explain} from './explain';
 import {ForecastRangeCalibration} from './forecast-range-calibration';
-import {coverageFor,coverageSentence,likelyBand,type CoverageRow} from '@/lib/forecast-coverage';
+import {coverageFor,coverageSentence,coverageRowsFrom,type CoverageRow} from '@/lib/forecast-coverage';
+import {rangeBands} from '@/lib/forecast-range';
 import {forecastPoint as forecastNumber,forecastDisplayStatus as forecastStatus} from '@/lib/forecast-presentation';
 import {evidenceStatement,directionalEdgeProven,signalVsUncertainty,NO_EDGE_LABEL,EVIDENCE_PROTOCOL,SCENARIO_CENTER_LABEL,UNPROVEN_STATUS_LABEL,provenanceLines} from '@/lib/forecast-evidence';
 export function completeForecastRows(result:any){return HORIZONS.map(h=>result?.rows?.find((r:any)=>r.sessions===h.sessions)||{period:h.name,sessions:h.sessions,available:false,direction:'غير متاح',price:result?.price??null,range:null,change:null,confidence:'منخفض',riskLevel:'غير متحقق',coverage:0,reasons:['لم تُحفظ هذه المدة في هذا التحليل؛ اطلب تحليلًا جديدًا.'],risks:[],basis:[],contributions:[]});}
@@ -25,7 +26,7 @@ export function Forecasts({report,quote=null,data}:{report?:MarketReport|null;qu
  const result=useMemo(()=>data||report?.forecast||null,[report,data]);
  // نسب وقوع السعر داخل النطاقين من التوقعات السابقة (قراءة فقط؛ لا تغيّر أي توقع).
  const [cov,setCov]=useState<CoverageRow[]|null>(null);
- useEffect(()=>{let live=true;fetch('/api/forecast-coverage').then(r=>r.ok?r.json():null).then(j=>{if(live&&Array.isArray(j?.rows))setCov(j.rows);}).catch(()=>{});return()=>{live=false;};},[]);
+ useEffect(()=>{let live=true;fetch('/api/forecast-coverage?v=2').then(r=>r.ok?r.json():null).then(j=>{const rows=coverageRowsFrom(j);if(live&&rows)setCov(rows);}).catch(()=>{});return()=>{live=false;};},[]);
  if(!result)return <UnavailableForecasts reason="التوقعات غير متاحة لعدم كفاية البيانات."/>;
  const rows=completeForecastRows(result),time=(result as any).createdAt||result.retrievedAt;
  return <section className="panel forecast-panel" aria-label="التوقعات المستقبلية"><SectionHeading as="h3">التوقعات المستقبلية</SectionHeading>
@@ -39,8 +40,10 @@ export function Forecasts({report,quote=null,data}:{report?:MarketReport|null;qu
  {row.available&&row.call&&<><div><dt>اتجاه ميزان <small>(تجريبي)</small></dt><dd className={row.call.direction==='صاعد'?'positive':'negative'}><strong>{row.call.direction}</strong> · إشارة {row.call.strength}</dd></div>
  <div><dt>الهدف إن صحّ الاتجاه</dt><dd>{row.call.targetPrice?<><bdi dir="ltr">{fmt(row.call.targetPrice)}</bdi> {result.currency} <bdi dir="ltr">({row.call.targetChangePct>0?'+':''}{fmt(row.call.targetChangePct)}%)</bdi></>:'غير متاح'}</dd></div></>}
  {!(row.available&&row.call)&&<div><dt>الاتجاه المتوقع</dt><dd className={directionalEdgeProven(row.sessions)?(row.direction==='صاعد'?'positive':row.direction==='هابط'?'negative':''):''}>{!row.available?'غير مقدّر':directionalEdgeProven(row.sessions)?row.direction:NO_EDGE_LABEL}</dd></div>}
- <div><dt>نطاق سعر نهاية المدة (الواسع)</dt><dd dir="ltr">{row.available&&row.range?range(row.range)+' '+result.currency:'غير متاح'}</dd></div>
- {row.available&&row.range&&likelyBand(row)&&<div><dt>النطاق الأرجح (الأضيق)</dt><dd dir="ltr">{range(likelyBand(row))+' '+result.currency}</dd></div>}
+ {/* New records: range is the published narrow band and wideRange the previous definition. Older records: range is the wide band as issued, and the narrow band is the same rule applied to it. */}
+ <div><dt>{rangeBands(row).derived?'نطاق سعر نهاية المدة (الواسع كما صدر سابقًا)':'نطاق سعر نهاية المدة'}</dt><dd dir="ltr">{row.available&&row.range?range(row.range)+' '+result.currency:'غير متاح'}</dd></div>
+ {row.available&&rangeBands(row).derived&&rangeBands(row).narrow&&<div><dt>النطاق الأضيق (نصف المسافة)</dt><dd dir="ltr">{range(rangeBands(row).narrow)+' '+result.currency}</dd></div>}
+ {row.available&&!rangeBands(row).derived&&rangeBands(row).wide&&<div><dt>النطاق الواسع (للمرجع)</dt><dd dir="ltr">{range(rangeBands(row).wide)+' '+result.currency}</dd></div>}
  <div><dt>{directionalEdgeProven(row.sessions)||!row.available?'السعر المتوقع عند نهاية المدة':SCENARIO_CENTER_LABEL}</dt><dd>{forecastNumber(row)!==null?fmt(forecastNumber(row))+' '+result.currency:'لم يصدر توقع'}</dd></div>
  <div><dt>نهاية تقديرية</dt><dd><bdi dir="ltr">{row.window?.estimatedEndAt||'غير متاحة'}</bdi>{row.window?.calendarVerified===false?' · تقويم غير موثق للعطلات':''}</dd></div>
  <div><dt>الحركة المتوقعة</dt><dd>{row.available&&Number.isFinite(row.expectedChangePct)?fmt(row.expectedChangePct)+'%':'غير متاحة'}</dd></div>
