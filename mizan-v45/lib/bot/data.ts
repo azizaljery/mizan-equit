@@ -26,7 +26,9 @@ export async function mizanSignals(db:any,market:Market,now:number,maxAgeMs=4*86
    const direction=AR_DIRECTION[String(c.direction)]??'neutral',votes=Number(c.votes);
    out.push({source:MIZAN_SOURCE,source_version:String(c.policy||'mizan-direction-v1'),market,symbol:String(r.symbol),horizon:Number(r.horizon),direction,
     confidence:r.confidence?String(r.confidence):null,strength:Number.isFinite(votes)?Math.abs(votes):null,issued_at:String(r.created_at),forecast_id:String(r.id),
-    basis_json:JSON.stringify({price:d.price??null,priceTime:d.priceTime??null,range:d.range??null,targetPrice:c.targetPrice??null,components:c.components??null,model:r.model??null})});
+    // `range` here is always the engine's WIDE band: records from the half-range model (mizan-scenarios-7-half-range-1) carry it as `wideRange`.
+    // Sara's stop-below-range-low rule and the VOSA width gate were set against that band, so narrowing the published range must not change them.
+    basis_json:JSON.stringify({price:d.price??null,priceTime:d.priceTime??null,range:d.wideRange??d.range??null,targetPrice:c.targetPrice??null,components:c.components??null,model:r.model??null})});
   }catch{/* unreadable record: not a signal */}
  }
  return out;
