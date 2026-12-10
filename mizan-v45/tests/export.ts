@@ -184,3 +184,4 @@ export * as accuracyBoard from '../lib/accuracy-board';
 export * as simulationRun from '../lib/simulation/run';
 export * as simulationSpec from '../lib/simulation/spec';
 export * as simulationReplay from '../lib/simulation/engine-replay';
+export * as forecastCoverage from '../lib/forecast-coverage';
